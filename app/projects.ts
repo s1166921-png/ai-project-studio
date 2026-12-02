@@ -519,3 +519,35 @@ const complianceIndex=projects.findIndex(p=>p.id==='compliance');
 if(complianceIndex>=0)projects.splice(complianceIndex,1);
 projects.splice(4,0,{id:'compliance',title:'财税合规官网与 AI 咨询',en:'A business website, connected to intelligence.',category:'AI 应用',status:'官网已上线',tagline:'让业务入口与 AI 服务衔接起来。',summary:'面向跨境企业的财税合规官网，组织服务体系、专业咨询与 AI 财税管家入口，连接品牌展示和客户咨询。',stack:['Next.js','React','Tailwind','Cloudflare'],problem:'业务方需要比较不同品牌表达，同时让访问者从了解服务自然进入具体业务咨询。',solution:'在统一业务内容上构建顾问型、科技型和东方品牌型三套页面，通过咨询面板和业务标识连接客服知识范围。',decisions:['以共享业务内容支持三种视觉提案，方便比较与迭代。','客服挂件传入业务标识，减少访问者重复说明咨询背景。','把官网展示、咨询入口和客服回答组织为同一条服务路径。'],flow:['了解服务','选择咨询场景','业务知识路由','咨询与人工跟进'],audience:'跨境企业客户 · 财税业务团队',experience:['查看跨境财税服务体系','了解服务方法与专业咨询入口','查看 AI 财税管家入口'],evidence:[],links:[{label:'打开财税合规官网',url:'https://yuan.meiouyuncang.com/',kind:'在线官网',note:'美鸥元 · 全球财税合规服务'}],accessNote:'正式官网可直接访问；演示时可从服务体系与 AI 财税管家入口开始。',boundary:'正式官网与前期视觉提案属于同一项目的不同阶段；案例展示网站与咨询接入工程，不代表财税服务结果承诺。'});
 export const toolIds = ['compliance','yundai','hs','geo','news','ml'];
+
+projects.push(
+ {id:'sharkboom',title:'鲨保保 SharkBoom 官网',category:'交互产品',status:'官网已上线',summary:'以 3D 品牌场景为入口，串联保险产品展示、资料收集、报价与出单跟进。',stack:['Next.js','React','Three.js','Excel'],
+ problem:'跨境业务客户需要先了解适用险种与资料要求，又需要在同一入口找到咨询和办理进度。',
+ solution:'以 3D 鲨鱼和航线建立视觉识别，按 5 类险种配置资料表单。访客可以本地导出，或在正式站提交后进入人工处理流程。',
+ decisions:['在客户端生成 Excel，支持不提交也能保存资料。','报价、费用确认和出单通过订单状态跟进。','独立部署业务服务，静态站用于可公开访问的设计展样。'],
+ evidence:[['公开项目源码','https://github.com/s1166921-png/sharkboom-website']],
+ links:[{label:'打开正式官网',url:'https://sharkboom.meiouyuncang.com/',kind:'在线官网',note:'产品展示与业务入口'},{label:'查看静态展样',url:'https://s1166921-png.github.io/sharkboom-website/',kind:'静态演示',note:'可查看前端展示和交互'}],
+ boundary:'支付是否可用取决于商户配置。展示和提交资料不意味着保险已生效。',flow:['选择险种','填写资料','人工审核与报价','出单进度跟进']},
+ {id:'open-toolkit',title:'跨境业务开源工具箱',category:'业务工程',status:'7 个工具已开源',summary:'将电商财务、仓库对账与内容校验中的重复检查拆成可单独运行的离线工具。',stack:['Python','CSV','XLSX','PDF','可复现样例'],
+ problem:'跨系统迁移和对账时，格式差异、误填零值、商品明细错配或缺乏来源的数字容易遗漏。',
+ solution:'工具离线读入指定格式并输出标准文件或复核清单。每个仓库有虚构样例，用同一输入可重现预期差异。',
+ decisions:['流水标准化保留源行号和币种，避免跨币种直接相加。','逐商品核对 FBA 移除件，发现总件数一致时的明细差异。','用独立预期值核对最终 Excel，凭证导入前检查重复与借贷平衡。'],
+ evidence:[
+ ['跨境流水格式转换','https://github.com/s1166921-png/statement-normalize'],
+ ['Amazon 结算对账','https://github.com/s1166921-png/payout-reconcile'],
+ ['FBA 移除件核对','https://github.com/s1166921-png/fba-removal-reconcile'],
+ ['PDF 页面预检','https://github.com/s1166921-png/pdf-page-preflight'],
+ ['Excel 导入预检','https://github.com/s1166921-png/xlsx-import-preflight'],
+ ['凭证预检','https://github.com/s1166921-png/voucher-preflight'],
+ ['中文文案数字校验','https://github.com/s1166921-png/zh-claim-lint']],
+ boundary:'公开样例使用虚构数据。工具处理各自约定的输入格式，需要人工复核的结果会保留。',flow:['读取文件','规范化或检查','输出差异','人工复核']},
+ {id:'accounting-robot',title:'本机做账机器人',category:'业务工程',status:'本机验收通过',summary:'监控资料目录，按公司和期间组织生成任务，记录凭证、核对结果和异常状态。',stack:['Python','PDF','账务任务','验收测试'],
+ problem:'做账资料可能跨月份、分批到齐或被重复放入目录，盲目重跑会增加重复处理和归属错误。',
+ solution:'检测文件齐备与稳定状态后开始生成。PDF 公司与已核实名单对应，无法判断时等待复核，同一期间的重复输入不重复建任务。',
+ decisions:['将文件就绪、凭证生成、迁账包提取和最终入账区分为不同阶段。','通过来源和结果指纹保留可核对的凭证生成链路。','重复扫描保持已有任务，遇到不确定的执行结果交给人工。'],
+ evidence:[],accessNote:'公司内部工具，可通过脱敏流程演示。',boundary:'当前为本机固定流程机器人。验收仅覆盖生成和校验，未自动向正式账套入账。',flow:['接收 PDF','识别归属与期间','生成凭证','例外复核']}
+);
+const migratedAccounting=projects.find(p=>p.id==='accounting')!;
+migratedAccounting.title='多语言财务解析与凭证迁账';
+migratedAccounting.summary='从亚马逊多语言 PDF 识别期间和科目，生成会计凭证与底稿，支持汇率复核与迁账包交接。';
+migratedAccounting.links=[{label:'打开凭证迁账工作台',url:'https://accounting.meiouyuncang.com/',kind:'生产入口',note:'需登录 · PDF 处理、凭证与底稿任务'}];
