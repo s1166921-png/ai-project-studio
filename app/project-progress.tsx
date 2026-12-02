@@ -1,4 +1,23 @@
 import {milestones,usage} from './progress';
+import {projects} from './projects';
+
+export function RouteShowcase(){
+ const project=projects.find(p=>p.id==='rpa')!;
+ return <article className="route-showcase" aria-labelledby="route-showcase-title">
+   <div>
+    <p className="eyebrow">LOGISTICS AUTOMATION / 重点项目</p>
+    <h3 id="route-showcase-title"><a href="./projects/rpa/">{project.title}</a></h3>
+    <p>定时检查运单轨迹，只补缺失节点，保存后逐条回读确认。</p>
+    <div className="route-showcase-links"><a href="./projects/rpa/">项目详情</a><a href={project.links?.[0]?.url} target="_blank" rel="noreferrer">打开系统</a></div>
+   </div>
+   <dl className="route-scale" aria-label="路由规模与验证口径">
+    <div><dt>真实运单只读核验</dt><dd>1,000 <small>票</small></dd></div>
+    <div><dt>下一阶段监控目标</dt><dd>2,000 <small>票</small></dd></div>
+    <div className="route-scale-note"><dd>2,000 票已完成隔离压测，生产扩容待验收。</dd></div>
+   </dl>
+ </article>;
+}
+
 
 export function TokenStat(){
  return <div className="progress-token" aria-label={usage.label}>

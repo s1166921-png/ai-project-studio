@@ -23,6 +23,9 @@ with sync_playwright() as p:
  quant_card=page.locator('.tool-card').filter(has=page.get_by_role('heading',name='AI 量化交易',exact=True))
  assert quant_card.get_by_role('link',name='虚拟盘演示').get_attribute('href')=='./quant/'
  assert quant_card.get_by_role('link',name='项目详情').get_attribute('href')=='./projects/ml/'
+ rpa=page.locator('.route-showcase')
+ assert rpa.get_by_role('link',name='项目详情').get_attribute('href')=='./projects/rpa/'
+ assert '1,000' in rpa.inner_text() and '2,000' in rpa.inner_text() and '生产扩容待验收' in rpa.inner_text()
  assert page.locator('[data-motion-surface]').count()==10
  page.set_viewport_size({'width':1280,'height':850});card=page.locator('.tool-card').first;card.scroll_into_view_if_needed();page.wait_for_timeout(1000);card.hover();page.mouse.move(card.bounding_box()['x']+45,card.bounding_box()['y']+50);page.wait_for_timeout(400);assert card.evaluate("e=>e.style.getPropertyValue('--glow-opacity')")=='1'
  page.get_by_role('button',name='暂停页面动画',exact=True).click();assert page.locator('.motion-stage').evaluate("e=>e.classList.contains('motion-paused')");assert card.evaluate("e=>e.style.getPropertyValue('--glow-opacity')")=='0'
